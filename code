@@ -1,0 +1,39 @@
+const int sensorPin = A0;   
+// IR receiver const int irPin     = 6;    
+// IR emitter const int ledPin    = 9;    
+// red LED const int threshold = 50;   
+// below this = turbid void setup()
+{
+pinMode(irPin, OUTPUT);  
+digitalWrite(irPin, HIGH);  
+pinMode(ledPin, OUTPUT);  
+Serial.begin(9600);  
+for (int i = 0; i < 3; i++) 
+{   
+  // LED test    
+digitalWrite(ledPin, HIGH); 
+delay(300);    
+  digitalWrite(ledPin, LOW);   
+  delay(300);  
+} 
+} 
+void loop() 
+{  
+  long total = 0;  
+  for (int i = 0; i < 20; i++) 
+  {    
+    total += analogRead(sensorPin);    
+    delay(5);  }  int signalValue = total / 20;  
+  Serial.print("Signal: ");  
+  Serial.print(signalValue);  
+  if (signalValue < threshold) 
+  {    
+    Serial.println("  WEAK - LED on");    
+    digitalWrite(ledPin, HIGH);  
+  } 
+  else 
+  {    
+    Serial.println("  OK - LED off");    
+    digitalWrite(ledPin, LOW);  
+  }  delay(200); 
+}
